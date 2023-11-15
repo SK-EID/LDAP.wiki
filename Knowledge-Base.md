@@ -1,1 +1,1 @@
-.
+This page gathers technical instructions of the LDAP structure and use of the LDAP directory service.
