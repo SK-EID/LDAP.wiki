@@ -20,9 +20,10 @@ Query without CA certificate chain of LDAP:
 
 `LDAPTLS_REQCERT=allow ldapsearch -H ldaps://esteid.ldap.sk.ee/ -x -b "c=EE" "(serialNumber=PNOEE-38510016016)"`
 
-Query with CA certificate of LDAP (LDAP CA certificate can be found [here](http://c.sk.ee/ldapca.crt)):
+Query with CA certificate of LDAP (to get LDAP certificate, use: `openssl s_client -showcerts -connect esteid.ldap.sk.ee:636`):
 
 `LDAPTLS_CACERT=ldapca.crt ldapsearch -H ldaps://esteid.ldap.sk.ee/ -x -b "c=EE" "(cn= JÕEORG,JAAK-KRISTJAN,38001085718)"`
+
 
 
 ### KLASS3 LDAP technical description
@@ -48,7 +49,8 @@ By the registry code:
 
 `LDAPTLS_REQCERT=allow ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b "" "(serialNumber=10747013)"`
 
-Query with CA certificate of LDAP (LDAP CA certificate can be found [here](http://c.sk.ee/ldapca.crt)).
+Query with CA certificate of LDAP (To get LDAP certificate, use: `openssl s_client -showcerts -connect k3.ldap.sk.ee.ee:636`).
+
 By the name of the organisation:
 
 `LDAPTLS_CACERT=ldapca.crt ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b "" "(cn=SK ID Solutions AS)"`
