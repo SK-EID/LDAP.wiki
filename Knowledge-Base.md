@@ -11,18 +11,18 @@ Directory tree list structure (personal certificates) on following figure:
 
 ![Figure1](https://github.com/SK-EID/LDAP/blob/859ce8ccb97029917aa228577a5b8418933173fd/image/SK-ID-Solutions-Klass3-LDAP-Technical-Description.png)
 
-Searching for personal certificates is restricted by certificate owner’s identity number (serialNumber) in the form „PNOEE-38001085718“ or by certificate’s CN (CommonName) field in the form „JÕEORG,JAAK-KRISTJAN,38001085718“.
+Searching for personal certificates is restricted by certificate owner’s identity number (serialNumber) in the form "PNOEE-38001085718" or by certificate’s CN (CommonName) field in the form "JÕEORG,JAAK-KRISTJAN,38001085718".
 
 **ESTEID LDAP query examples**
-Example query from the Linux or Mac command line to search for a personal certificate:
+Example query from the Linux or Mac command line to search for a personal certificate: 
 
 Query without CA certificate chain of LDAP:
 
-`LDAPTLS_REQCERT=allow ldapsearch -H ldaps://esteid.ldap.sk.ee/ -x -b “c=EE” “(serialNumber=PNOEE-38001085718)”`
+`LDAPTLS_REQCERT=allow ldapsearch -H ldaps://esteid.ldap.sk.ee/ -x -b "c=EE" "(serialNumber=PNOEE-38510016016)"`
 
 Query with CA certificate of LDAP (LDAP CA certificate can be found [here](http://c.sk.ee/ldapca.crt)):
 
-`LDAPTLS_CACERT=ldapca.crt ldapsearch -H ldaps://esteid.ldap.sk.ee/ -x -b “c=EE” “(cn= JÕEORG,JAAK-KRISTJAN,38001085718)”`
+`LDAPTLS_CACERT=ldapca.crt ldapsearch -H ldaps://esteid.ldap.sk.ee/ -x -b "c=EE" "(cn= JÕEORG,JAAK-KRISTJAN,38001085718)"`
 
 
 ### KLASS3 LDAP technical description
@@ -42,21 +42,21 @@ Example queries from the Linux or Mac command line for finding organisation cert
 Query without CA certificate chain of LDAP.
 By the name of the organisation:
 
-`LDAPTLS_REQCERT=allow ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b “” “(cn=SK ID Solutions AS)”`
+`LDAPTLS_REQCERT=allow ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b "" "(cn=SK ID Solutions AS)"`
 
 By the registry code:
 
-`LDAPTLS_REQCERT=allow ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b “” “(serialNumber=10747013)”`
+`LDAPTLS_REQCERT=allow ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b "" "(serialNumber=10747013)"`
 
 Query with CA certificate of LDAP (LDAP CA certificate can be found [here](http://c.sk.ee/ldapca.crt)).
 By the name of the organisation:
 
-`LDAPTLS_CACERT=ldapca.crt ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b “” “(cn=SK ID Solutions AS)”`
+`LDAPTLS_CACERT=ldapca.crt ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b "" "(cn=SK ID Solutions AS)"`
 
 By the registry code:
 
-`LDAPTLS_CACERT=ldapca.crt ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b “” “(serialNumber=10747013)”`
+`LDAPTLS_CACERT=ldapca.crt ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b "" "(serialNumber=10747013)"`
 
 Queries can be narrowed using a country code if the location of the organisation is known:
 
-`LDAPTLS_REQCERT=allow ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b “c=EE” “(cn=SK ID Solutions AS)”`
+`LDAPTLS_REQCERT=allow ldapsearch -H ldaps://k3.ldap.sk.ee/ -x -b "c=EE" "(cn=SK ID Solutions AS)"`
