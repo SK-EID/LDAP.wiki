@@ -9,7 +9,7 @@ Directory is available via esteid.ldap.sk.ee port 636.
 Below you will find a detailed description of the directory layout. Knowledge of the layout is necessary for conducting data searches in the directory.
 Directory tree list structure (personal certificates) on following figure:
 
-![Figure1](https://github.com/SK-EID/LDAP/blob/859ce8ccb97029917aa228577a5b8418933173fd/image/SK-ID-Solutions-Klass3-LDAP-Technical-Description.png)
+![Figure1](https://github.com/SK-EID/LDAP/blob/859ce8ccb97029917aa228577a5b8418933173fd/image/SK-ID-Solutions-LDAP-Directory-Structure.png)
 
 Searching for personal certificates is restricted by certificate owner’s identity number (serialNumber) in the form "PNOEE-38001085718" or by certificate’s CN (CommonName) field in the form "JÕEORG,JAAK-KRISTJAN,38001085718".
 
